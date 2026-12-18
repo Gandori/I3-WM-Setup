@@ -15,3 +15,5 @@ alias chat-frontend='cd ~/dev/Home-Nexus/ChatApp-Frontend/'
 alias miramo-backend='cd ~/dev/Miramo/Miramo-Backend/'
 alias miramo-frontend='cd ~/dev/Miramo/Miramo-Frontend/'
 
+alias file-drive-frontend='cd ~/dev/File-Drive/File-Drive/'
+alias file-drive-backend='cd ~/dev/File-Drive/File-Drive-Backend/'
