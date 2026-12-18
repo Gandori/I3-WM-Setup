@@ -45,6 +45,8 @@ bindsym $mod+f exec --no-startup-id firefox
 bindsym $mod+g exec --no-startup-id gimp
 bindsym $mod+a exec --no-startup-id audacity
 bindsym $mod+t exec --no-startup-id thunar
+
+bindsym $mod+Shift+Tab exec rofi -show window -show-icons -config ~/I3-WM-Setup/rofi/config
 bindsym $mod+Tab exec rofi -show drun -show-icons -config ~/I3-WM-Setup/rofi/config
 bindsym $mod+d exec rofi -show run -show-icons -config ~/I3-WM-Setup/rofi/config
 
