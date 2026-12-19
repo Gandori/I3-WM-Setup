@@ -1,3 +1,5 @@
+alias lsa='python ~/I3-WM-Setup/list_aliases.py'
+
 alias br='sudo systemctl suspend'
 alias logout='i3-msg exit'
 
