@@ -3,26 +3,33 @@ color=#ffffff
 
 [GPU]
 label=GPU:
-command=nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader | awk -F', ' '{printf "%s/%s\n", $1, $2}'
+color=#177e9b
+#command=nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader | awk -F', ' '{printf "%s/%s\n", $1, $2}'
+command=mem=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader | awk -F', ' '{printf "%s/%s", $1, $2}'); temp=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits); printf "%s / %s°C\n" "$mem" "$temp"
 interval=1
 
-[GPU]
-label=GPU:
-command=printf '%s°C\n' "$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits)"
-interval=1
+#[GPU]
+#label=GPU:
+#color=#177e9b
+#command=printf '%s°C\n' "$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits)"
+#interval=1
 
 [CPU]
 label=CPU:
-command=printf "%b" "import psutil\nprint('{}%'.format(psutil.cpu_percent(1)))" | python3
+color=#9033b2
+#command=printf "%b" "import psutil\nprint('{}%'.format(psutil.cpu_percent(1)))" | python3
+command=cpu=$(python3 -c 'import psutil; print(f"{psutil.cpu_percent(1)}%", end="")'); temp=$(sensors k10temp-pci-00c3 | awk '/temp1:/{print $2; exit}'); printf "%s / %s\n" "$cpu" "$temp"
 interval=1
 
-[CPU-Temp]
-label=CPU:
-command=sensors k10temp-pci-00c3 | awk '/temp1:/{print $2}'
-interval=1
+#[CPU-Temp]
+#label=CPU:
+#color=#9033b2
+#command=sensors k10temp-pci-00c3 | awk '/temp1:/{print $2}'
+#interval=1
 
 [RAM]
 label=RAM:
+color=#c13c42
 command=printf "%b" "import psutil\nprint('{}%'.format(psutil.virtual_memory()[2]))" | python3
 interval=1
 
