@@ -3,7 +3,7 @@ set $mod Mod4
 gaps inner 20px
 gaps outer 10px
 
-font pango:monospace 18
+font pango:monospace 15
 
 title_align center
 
