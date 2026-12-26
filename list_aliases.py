@@ -1,19 +1,17 @@
 from pathlib import Path
 
 
+def file_readlines(file: str) -> list[str]:
+    with open(file, mode="r") as f:
+        return f.readlines()
+
+
 def main() -> None:
-    lines: list[str] = list()
+    file: Path = Path.home() / "I3-WM-Setup" / ".bash_aliases"
 
-    bash_aliases: Path = Path.home() / "I3-WM-Setup" / ".bash_aliases"
-
-    with open(bash_aliases, mode="r") as file:
-        lines = file.readlines()
-
+    lines: list[str] = file_readlines(file=str(file.absolute()))
     for line in lines:
-        if len(line) <= 1:
-            continue
-
-        print(line)
+        print(line.replace("\n", ""))
 
 
 if __name__ == "__main__":
